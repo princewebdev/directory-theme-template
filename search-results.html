@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Search Results - The Forex Industry Directory">
+  <title>Search Results | The Forex Industry Directory</title>
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Styles -->
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="page-search-results">
+  <!-- Search Results Header -->
+  <header class="search-header">
+    <div class="container">
+      <h1 class="search-header__title">Search Results</h1>
+      <p class="search-header__subtitle">24 results for "<span class="search-header__query">FCA regulated broker</span>"</p>
+      
+      <!-- Active Filters -->
+      <div class="active-filters">
+        <span class="active-filters__label">Active filters:</span>
+        <div class="active-filters__tags">
+          <span class="filter-tag">
+            FCA
+            <button class="filter-tag__remove" aria-label="Remove FCA filter">×</button>
+          </span>
+          <span class="filter-tag">
+            MT4
+            <button class="filter-tag__remove" aria-label="Remove MT4 filter">×</button>
+          </span>
+          <span class="filter-tag filter-tag--outline">
+            Europe
+            <button class="filter-tag__remove" aria-label="Remove Europe filter">×</button>
+          </span>
+        </div>
+        <button class="active-filters__clear">Clear all</button>
+      </div>
+    </div>
+  </header>
+  
+  <!-- Main Content -->
+  <main class="main-content main-content--search">
+    <!-- Sidebar Filters -->
+    <aside class="sidebar">
+      <div class="filters filters--compact">
+        <!-- Search Within Results -->
+        <div class="search-within">
+          <div class="search-within__input-wrapper">
+            <svg class="search-within__icon" width="16" height="16" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"/>
+              <path d="m21 21-4.35-4.35"/>
+            </svg>
+            <input type="text" class="search-within__input" placeholder="Search within results...">
+          </div>
+        </div>
+        
+        <!-- Category Filter -->
+        <div class="filter-section">
+          <div class="filter-section__header">
+            <h3 class="filter-section__title">Category</h3>
+            <svg class="filter-section__toggle" width="16" height="16" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path d="m6 9 6 6 6-6"/>
+            </svg>
+          </div>
+          <div class="filter-section__content">
+            <label class="filter-option" data-filter-type="category" data-filter-value="forex-brokers">
+              <span class="filter-option__checkbox checked"></span>
+              <span class="filter-option__label">Forex Brokers</span>
+            </label>
+            <label class="filter-option" data-filter-type="category" data-filter-value="crypto-exchanges">
+              <span class="filter-option__checkbox"></span>
+              <span class="filter-option__label">Crypto Exchanges</span>
+            </label>
+            <label class="filter-option" data-filter-type="category" data-filter-value="prop-firms">
+              <span class="filter-option__checkbox"></span>
+              <span class="filter-option__label">Prop Firms</span>
+            </label>
+            <label class="filter-option" data-filter-type="category" data-filter-value="cfd-brokers">
+              <span class="filter-option__checkbox"></span>
+              <span class="filter-option__label">CFD Brokers</span>
+            </label>
+          </div>
+        </div>
+        
+        <!-- Location Filter -->
+        <div class="filter-section">
+          <div class="filter-section__header">
+            <h3 class="filter-section__title">Location</h3>
+            <svg class="filter-section__toggle" width="16" height="16" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path d="m6 9 6 6 6-6"/>
+            </svg>
+          </div>
+          <div class="filter-section__content">
+            <label class="filter-option" data-filter-type="location" data-filter-value="europe">
+              <span class="filter-option__checkbox checked"></span>
+              <span class="filter-option__label">Europe</span>
+            </label>
+            <label class="filter-option" data-filter-type="location" data-filter-value="uk">
+              <span class="filter-option__checkbox"></span>
+              <span class="filter-option__label">UK</span>
+            </label>
+            <label class="filter-option" data-filter-type="location" data-filter-value="apac">
+              <span class="filter-option__checkbox"></span>
+              <span class="filter-option__label">APAC</span>
+            </label>
+            <label class="filter-option" data-filter-type="location" data-filter-value="americas">
+              <span class="filter-option__checkbox"></span>
+              <span class="filter-option__label">Americas</span>
+            </label>
+          </div>
+        </div>
+        
+        <!-- Apply Filters Button -->
+        <button class="filters__apply">Apply Filters</button>
+      </div>
+    </aside>
+    
+    <!-- Results Area -->
+    <section class="results">
+      <div class="results__header">
+        <p class="results__count"><strong>24</strong> results found</p>
+        <div class="results__controls">
+          <!-- View Toggle -->
+          <div class="results__view-toggle">
+            <button class="results__view-btn" data-view="grid" aria-label="Grid view">
+              <svg width="16" height="16" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/>
+              </svg>
+            </button>
+            <button class="results__view-btn active" data-view="list" aria-label="List view">
+              <svg width="16" height="16" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <line x1="8" x2="21" y1="6" y2="6"/><line x1="8" x2="21" y1="12" y2="12"/><line x1="8" x2="21" y1="18" y2="18"/><line x1="3" x2="3.01" y1="6" y2="6"/><line x1="3" x2="3.01" y1="12" y2="12"/><line x1="3" x2="3.01" y1="18" y2="18"/>
+              </svg>
+            </button>
+            <button class="results__view-btn" data-view="compact" aria-label="Compact view">
+              <svg width="16" height="16" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="3" width="18" height="4" rx="1"/><rect x="3" y="10" width="18" height="4" rx="1"/><rect x="3" y="17" width="18" height="4" rx="1"/>
+              </svg>
+            </button>
+          </div>
+          
+          <!-- Sort -->
+          <div class="results__sort">
+            <select class="results__sort-select">
+              <option value="relevance">Relevance</option>
+              <option value="rating-high">Rating (High-Low)</option>
+              <option value="rating-low">Rating (Low-High)</option>
+              <option value="name-asc">Name (A-Z)</option>
+              <option value="reviews">Most Reviews</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Mobile Active Filters (shown only on mobile) -->
+      <div class="active-filters active-filters--mobile">
+        <div class="active-filters__tags">
+          <span class="filter-tag">
+            FCA
+            <button class="filter-tag__remove" aria-label="Remove FCA filter">×</button>
+          </span>
+          <span class="filter-tag">
+            Verified
+            <button class="filter-tag__remove" aria-label="Remove Verified filter">×</button>
+          </span>
+        </div>
+        <button class="active-filters__clear">Clear all</button>
+      </div>
+      
+      <!-- List View Cards -->
+      <div class="cards-list">
+        <!-- Card 1: IG Group -->
+        <article class="card-list">
+          <div class="card-list__logo">IG</div>
+          <div class="card-list__content">
+            <div class="card-list__header">
+              <div class="card-list__title-row">
+                <h3 class="card-list__name">IG Group</h3>
+                <span class="card-list__type">Forex Broker</span>
+              </div>
+              <div class="card-list__badges">
+                <span class="badge badge--fca">FCA</span>
+                <span class="badge badge--asic">ASIC</span>
+                <span class="badge badge--mt4">MT4</span>
+                <span class="badge badge--mt5">MT5</span>
+              </div>
+              <div class="card-list__details">
+                <span class="card-list__detail">Min Deposit: <strong>$250</strong></span>
+                <span class="card-list__separator">·</span>
+                <span class="card-list__detail">Spreads: <strong>0.6 pips</strong></span>
+              </div>
+            </div>
+          </div>
+          <div class="card-list__actions">
+            <div class="card-list__rating">
+              <div class="card__stars">
+                <span class="card__star">★</span>
+                <span class="card__star empty">☆</span>
+                <span class="card__star empty">☆</span>
+                <span class="card__star empty">☆</span>
+                <span class="card__star empty">☆</span>
+              </div>
+              <span class="card__reviews">(38 reviews)</span>
+            </div>
+            <button class="card-list__action">View Profile</button>
+            <button class="card-list__bookmark" aria-label="Bookmark">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path d="m19 21-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>
+              </svg>
+            </button>
+          </div>
+        </article>
+        
+        <!-- Card 2: Pepperstone -->
+        <article class="card-list">
+          <div class="card-list__logo">PP</div>
+          <div class="card-list__content">
+            <div class="card-list__header">
+              <div class="card-list__title-row">
+                <h3 class="card-list__name">Pepperstone</h3>
+                <span class="card-list__type">Forex Broker</span>
+              </div>
+              <div class="card-list__badges">
+                <span class="badge badge--fca">FCA</span>
+                <span class="badge badge--asic">ASIC</span>
+                <span class="badge badge--mt4">MT4</span>
+                <span class="badge badge--mt5">MT5</span>
+              </div>
+              <div class="card-list__details">
+                <span class="card-list__detail">Min Deposit: <strong>$0</strong></span>
+                <span class="card-list__separator">·</span>
+                <span class="card-list__detail">Spreads: <strong>0.0 pips</strong></span>
+              </div>
+            </div>
+          </div>
+          <div class="card-list__actions">
+            <div class="card-list__rating">
+              <div class="card__stars">
+                <span class="card__star">★</span>
+                <span class="card__star empty">☆</span>
+                <span class="card__star empty">☆</span>
+                <span class="card__star empty">☆</span>
+                <span class="card__star empty">☆</span>
+              </div>
+              <span class="card__reviews">(38 reviews)</span>
+            </div>
+            <button class="card-list__action">View Profile</button>
+            <button class="card-list__bookmark" aria-label="Bookmark">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path d="m19 21-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>
+              </svg>
+            </button>
+          </div>
+        </article>
+        
+        <!-- Card 3: XM Trading -->
+        <article class="card-list">
+          <div class="card-list__logo">XM</div>
+          <div class="card-list__content">
+            <div class="card-list__header">
+              <div class="card-list__title-row">
+                <h3 class="card-list__name">XM Trading</h3>
+                <span class="card-list__type">Forex Broker</span>
+              </div>
+              <div class="card-list__badges">
+                <span class="badge badge--fca">FCA</span>
+                <span class="badge badge--asic">ASIC</span>
+                <span class="badge badge--mt4">MT4</span>
+                <span class="badge badge--mt5">MT5</span>
+              </div>
+              <div class="card-list__details">
+                <span class="card-list__detail">Min Deposit: <strong>$5</strong></span>
+                <span class="card-list__separator">·</span>
+                <span class="card-list__detail">Spreads: <strong>0.1 pips</strong></span>
+              </div>
+            </div>
+          </div>
+          <div class="card-list__actions">
+            <div class="card-list__rating">
+              <div class="card__stars">
+                <span class="card__star">★</span>
+                <span class="card__star empty">☆</span>
+                <span class="card__star empty">☆</span>
+                <span class="card__star empty">☆</span>
+                <span class="card__star empty">☆</span>
+              </div>
+              <span class="card__reviews">(38 reviews)</span>
+            </div>
+            <button class="card-list__action">View Profile</button>
+            <button class="card-list__bookmark" aria-label="Bookmark">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path d="m19 21-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>
+              </svg>
+            </button>
+          </div>
+        </article>
+        
+        <!-- Card 4: IC Markets -->
+        <article class="card-list">
+          <div class="card-list__logo">IC</div>
+          <div class="card-list__content">
+            <div class="card-list__header">
+              <div class="card-list__title-row">
+                <h3 class="card-list__name">IC Markets</h3>
+                <span class="card-list__type">Forex Broker</span>
+              </div>
+              <div class="card-list__badges">
+                <span class="badge badge--fca">FCA</span>
+                <span class="badge badge--asic">ASIC</span>
+                <span class="badge badge--mt4">MT4</span>
+                <span class="badge badge--mt5">MT5</span>
+              </div>
+              <div class="card-list__details">
+                <span class="card-list__detail">Min Deposit: <strong>$200</strong></span>
+                <span class="card-list__separator">·</span>
+                <span class="card-list__detail">Spreads: <strong>0.0 pips</strong></span>
+              </div>
+            </div>
+          </div>
+          <div class="card-list__actions">
+            <div class="card-list__rating">
+              <div class="card__stars">
+                <span class="card__star">★</span>
+                <span class="card__star empty">☆</span>
+                <span class="card__star empty">☆</span>
+                <span class="card__star empty">☆</span>
+                <span class="card__star empty">☆</span>
+              </div>
+              <span class="card__reviews">(38 reviews)</span>
+            </div>
+            <button class="card-list__action">View Profile</button>
+            <button class="card-list__bookmark" aria-label="Bookmark">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path d="m19 21-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>
+              </svg>
+            </button>
+          </div>
+        </article>
+      </div>
+      
+      <!-- Mobile Cards (Grid view on mobile) -->
+      <div class="cards-grid cards-grid--mobile">
+        <!-- Card 1: IG Group -->
+        <article class="card">
+          <div class="card__header">
+            <div class="card__logo">IG</div>
+            <button class="card__bookmark" aria-label="Bookmark">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path d="m19 21-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>
+              </svg>
+            </button>
+          </div>
+          <h3 class="card__name">IG Group</h3>
+          <div class="card__rating">
+            <div class="card__stars">
+              <span class="card__star">★</span>
+              <span class="card__star empty">☆</span>
+              <span class="card__star empty">☆</span>
+              <span class="card__star empty">☆</span>
+              <span class="card__star empty">☆</span>
+            </div>
+            <span class="card__reviews">(38 reviews)</span>
+          </div>
+          <div class="card__meta">
+            <span class="card__type">Forex Broker</span>
+            <span class="card__meta-separator">·</span>
+            <span class="card__location">
+              <svg width="14" height="14" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>
+              </svg>
+              UK
+            </span>
+          </div>
+          <div class="card__badges">
+            <span class="badge badge--fca">FCA</span>
+            <span class="badge badge--asic">ASIC</span>
+            <span class="badge badge--mt4">MT4</span>
+            <span class="badge badge--ctrader">cTrader</span>
+          </div>
+          <div class="card__details">
+            <div class="card__detail">
+              <span class="card__detail-label">Min Deposit</span>
+              <span class="card__detail-value">$250</span>
+            </div>
+            <div class="card__detail">
+              <span class="card__detail-label">Spreads</span>
+              <span class="card__detail-value">0.6 pips</span>
+            </div>
+          </div>
+          <button class="card__action">View Profile</button>
+        </article>
+        
+        <!-- Card 2: FXPro -->
+        <article class="card">
+          <div class="card__header">
+            <div class="card__logo">FX</div>
+            <button class="card__bookmark" aria-label="Bookmark">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path d="m19 21-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>
+              </svg>
+            </button>
+          </div>
+          <h3 class="card__name">FXPro</h3>
+          <div class="card__rating">
+            <div class="card__stars">
+              <span class="card__star">★</span>
+              <span class="card__star empty">☆</span>
+              <span class="card__star empty">☆</span>
+              <span class="card__star empty">☆</span>
+              <span class="card__star empty">☆</span>
+            </div>
+            <span class="card__reviews">(38 reviews)</span>
+          </div>
+          <div class="card__meta">
+            <span class="card__type">Forex Broker</span>
+            <span class="card__meta-separator">·</span>
+            <span class="card__location">
+              <svg width="14" height="14" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>
+              </svg>
+              Cyprus
+            </span>
+          </div>
+          <div class="card__badges">
+            <span class="badge badge--fca">FCA</span>
+            <span class="badge badge--asic">ASIC</span>
+            <span class="badge badge--mt4">MT4</span>
+            <span class="badge badge--ctrader">cTrader</span>
+          </div>
+          <div class="card__details">
+            <div class="card__detail">
+              <span class="card__detail-label">Min Deposit</span>
+              <span class="card__detail-value">$250</span>
+            </div>
+            <div class="card__detail">
+              <span class="card__detail-label">Spreads</span>
+              <span class="card__detail-value">0.6 pips</span>
+            </div>
+          </div>
+          <button class="card__action">View Profile</button>
+        </article>
+        
+        <!-- Card 3: CMC Markets -->
+        <article class="card">
+          <div class="card__header">
+            <div class="card__logo">CM</div>
+            <button class="card__bookmark" aria-label="Bookmark">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path d="m19 21-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>
+              </svg>
+            </button>
+          </div>
+          <h3 class="card__name">CMC Markets</h3>
+          <div class="card__rating">
+            <div class="card__stars">
+              <span class="card__star">★</span>
+              <span class="card__star empty">☆</span>
+              <span class="card__star empty">☆</span>
+              <span class="card__star empty">☆</span>
+              <span class="card__star empty">☆</span>
+            </div>
+            <span class="card__reviews">(38 reviews)</span>
+          </div>
+          <div class="card__meta">
+            <span class="card__type">Forex Broker</span>
+            <span class="card__meta-separator">·</span>
+            <span class="card__location">
+              <svg width="14" height="14" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>
+              </svg>
+              UK
+            </span>
+          </div>
+          <div class="card__badges">
+            <span class="badge badge--fca">FCA</span>
+            <span class="badge badge--asic">ASIC</span>
+            <span class="badge badge--mt4">MT4</span>
+            <span class="badge badge--ctrader">cTrader</span>
+          </div>
+          <div class="card__details">
+            <div class="card__detail">
+              <span class="card__detail-label">Min Deposit</span>
+              <span class="card__detail-value">$250</span>
+            </div>
+            <div class="card__detail">
+              <span class="card__detail-label">Spreads</span>
+              <span class="card__detail-value">0.6 pips</span>
+            </div>
+          </div>
+          <button class="card__action">View Profile</button>
+        </article>
+      </div>
+      
+      <!-- Pagination (Desktop) -->
+      <nav class="pagination" aria-label="Results pagination">
+        <button class="pagination__btn" aria-label="Previous page" disabled>
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path d="m15 18-6-6 6-6"/>
+          </svg>
+        </button>
+        <button class="pagination__btn active">1</button>
+        <button class="pagination__btn">2</button>
+        <button class="pagination__btn">3</button>
+        <span class="pagination__ellipsis">...</span>
+        <button class="pagination__btn">6</button>
+        <button class="pagination__btn" aria-label="Next page">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path d="m9 18 6-6-6-6"/>
+          </svg>
+        </button>
+      </nav>
+      
+      <!-- Load More Button (Mobile) -->
+      <button class="load-more">Load More Results</button>
+    </section>
+  </main>
+  
+  <!-- JavaScript -->
+  <script src="js/main.js"></script>
+</body>
+</html>

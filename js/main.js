@@ -1,0 +1,227 @@
+/**
+ * Forex Industry Directory - UI Interactions
+ * Handles filter toggles, mobile modal, tabs, and other UI interactions
+ * Dynamic content will be handled by PHP
+ */
+
+// ============================================
+// DOM Helpers
+// ============================================
+const $ = (selector, context = document) => context.querySelector(selector);
+const $$ = (selector, context = document) => [...context.querySelectorAll(selector)];
+
+// ============================================
+// Filter Section Toggle
+// ============================================
+function initFilterToggles() {
+  $$('.filter-section__header').forEach(header => {
+    header.addEventListener('click', () => {
+      const section = header.parentElement;
+      const content = section.querySelector('.filter-section__content');
+      const toggle = section.querySelector('.filter-section__toggle');
+      
+      content.classList.toggle('collapsed');
+      toggle.classList.toggle('collapsed');
+    });
+  });
+}
+
+// ============================================
+// Checkbox & Radio Filters (UI only)
+// ============================================
+function initFilterOptions() {
+  // Checkbox filters
+  $$('.filter-option').forEach(option => {
+    option.addEventListener('click', () => {
+      const checkbox = option.querySelector('.filter-option__checkbox');
+      if (checkbox) {
+        checkbox.classList.toggle('checked');
+      }
+    });
+  });
+  
+  // Rating radio options
+  $$('.rating-option').forEach(option => {
+    option.addEventListener('click', () => {
+      // Remove checked from all radios in the same group
+      const parent = option.closest('.rating-options');
+      if (parent) {
+        parent.querySelectorAll('.rating-option__radio').forEach(r => r.classList.remove('checked'));
+      }
+      option.querySelector('.rating-option__radio').classList.add('checked');
+    });
+  });
+  
+  // Toggle switches
+  $$('.toggle').forEach(toggle => {
+    toggle.addEventListener('click', () => {
+      toggle.classList.toggle('active');
+    });
+  });
+}
+
+// ============================================
+// Clear Filters
+// ============================================
+function initClearFilters() {
+  const clearBtn = $('.filters__clear');
+  if (clearBtn) {
+    clearBtn.addEventListener('click', () => {
+      // Uncheck all checkboxes
+      $$('.filter-option__checkbox.checked').forEach(el => el.classList.remove('checked'));
+      // Uncheck all radios
+      $$('.rating-option__radio.checked').forEach(el => el.classList.remove('checked'));
+      // Reset toggles
+      $$('.toggle.active').forEach(el => el.classList.remove('active'));
+    });
+  }
+}
+
+// ============================================
+// Mobile Filter Modal
+// ============================================
+function openFilterModal() {
+  const modal = $('#filter-modal');
+  if (modal) {
+    modal.classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+}
+
+function closeFilterModal() {
+  const modal = $('#filter-modal');
+  if (modal) {
+    modal.classList.remove('active');
+    document.body.style.overflow = '';
+  }
+}
+
+function initMobileFilters() {
+  // Open modal button
+  const filterBtn = $('.results__filters-btn');
+  if (filterBtn) {
+    filterBtn.addEventListener('click', openFilterModal);
+  }
+  
+  // Close button
+  const closeBtn = $('.filter-modal__close');
+  if (closeBtn) {
+    closeBtn.addEventListener('click', closeFilterModal);
+  }
+  
+  // Close on backdrop click
+  const modal = $('#filter-modal');
+  if (modal) {
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeFilterModal();
+    });
+  }
+  
+  // Close on Escape key
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeFilterModal();
+  });
+}
+
+// ============================================
+// Tabs
+// ============================================
+function initTabs() {
+  $$('.tabs__item').forEach(tab => {
+    tab.addEventListener('click', () => {
+      // Update active state
+      $$('.tabs__item').forEach(t => {
+        t.classList.remove('active');
+        t.setAttribute('aria-selected', 'false');
+      });
+      tab.classList.add('active');
+      tab.setAttribute('aria-selected', 'true');
+    });
+  });
+}
+
+// ============================================
+// View Toggle (Grid/List/Compact)
+// ============================================
+function initViewToggle() {
+  $$('.results__view-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const view = btn.dataset.view;
+      const resultsSection = btn.closest('.results') || btn.closest('section');
+      
+      // Update button states
+      const toggleContainer = btn.closest('.results__view-toggle');
+      if (toggleContainer) {
+        toggleContainer.querySelectorAll('.results__view-btn').forEach(b => b.classList.remove('active'));
+      }
+      btn.classList.add('active');
+      
+      // Get containers - try cards-list first (search results), then cards-grid (homepage)
+      const cardsList = resultsSection ? resultsSection.querySelector('.cards-list') : $('.cards-list');
+      const cardsGrid = resultsSection ? resultsSection.querySelector('.cards-grid') : $('.cards-grid');
+      
+      // Handle cards-list container (search results page)
+      if (cardsList) {
+        cardsList.classList.remove('cards-list--grid', 'cards-list--compact');
+        if (view === 'grid') {
+          cardsList.classList.add('cards-list--grid');
+        } else if (view === 'compact') {
+          cardsList.classList.add('cards-list--compact');
+        }
+      }
+      
+      // Handle cards-grid container (homepage)
+      if (cardsGrid) {
+        cardsGrid.classList.remove('cards-grid--list');
+        if (view === 'list') {
+          cardsGrid.classList.add('cards-grid--list');
+        }
+      }
+    });
+  });
+}
+
+// ============================================
+// Bookmark Toggle
+// ============================================
+function initBookmarks() {
+  document.addEventListener('click', (e) => {
+    const bookmarkBtn = e.target.closest('.card__bookmark');
+    if (bookmarkBtn) {
+      e.preventDefault();
+      bookmarkBtn.classList.toggle('bookmarked');
+    }
+  });
+}
+
+// ============================================
+// Pagination Active State
+// ============================================
+function initPagination() {
+  $$('.pagination__btn:not([disabled])').forEach(btn => {
+    btn.addEventListener('click', function() {
+      // Only for numbered buttons (not prev/next with SVGs)
+      if (this.textContent.trim().match(/^\d+$/)) {
+        $$('.pagination__btn').forEach(b => b.classList.remove('active'));
+        this.classList.add('active');
+      }
+    });
+  });
+}
+
+// ============================================
+// Initialize All
+// ============================================
+function init() {
+  initFilterToggles();
+  initFilterOptions();
+  initClearFilters();
+  initMobileFilters();
+  initTabs();
+  initViewToggle();
+  initBookmarks();
+  initPagination();
+}
+
+// Initialize when DOM is ready
+document.addEventListener('DOMContentLoaded', init);
